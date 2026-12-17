@@ -1,0 +1,61 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মেহে জাবিনের প্রথম বই — ক্লাস ওয়ানের জন্য</title>
+<meta name="description" content="Student: মেহে জাবিন • Developed by Nafiz Iqbal">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#fff7e8;color:#49271f;font-size:19px;line-height:1.65}
+header{background:linear-gradient(135deg,#ffcf5c,#ff9d76);padding:28px 18px;text-align:center;border-radius:0 0 28px 28px}
+h1{margin:6px 0;font-size:34px;line-height:1.25}.sub{font-weight:600}.credit{margin-top:10px;background:#fff8;border-radius:16px;padding:10px}
+main{max-width:760px;margin:auto;padding:16px}
+.progress{background:#fff;border:2px solid #ffd28a;border-radius:18px;padding:14px;margin:14px 0}
+.bar{height:16px;background:#ffe6bd;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#fb8500);width:0;transition:.4s}
+.group{margin:22px 0}.group h2{font-size:25px}
+.lesson{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:2px solid #ffe1ae;border-radius:16px;padding:14px 16px;margin:9px 0;color:inherit;text-decoration:none;font-weight:600}
+.lesson.done{border-color:#8ac926;background:#f4ffe8}.star{font-size:24px;white-space:nowrap}
+.card{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 8px 30px #0001}
+.kicker{color:#b5651d;font-weight:700}.card h2{font-size:30px;line-height:1.35}
+.line{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:13px 20px;background:#fb8500;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#fff;color:#9a4b00;border:2px solid #ffb703}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:20px 0;flex-wrap:wrap}
+#completeBtn{width:100%;font-size:22px;padding:16px;margin-top:18px;background:#2a9d8f}
+#completeBtn.done{background:#8ac926}
+#celebrate{display:none;text-align:center;background:#fff3bf;border:3px dashed #ffb703;border-radius:20px;padding:20px;margin-top:16px;font-size:23px;font-weight:700}
+.share{position:sticky;bottom:14px;text-align:center;margin-top:24px}.share button{box-shadow:0 8px 24px #0003}
+footer{text-align:center;padding:28px;color:#7a5548}
+</style></head><body>
+<header><div style="font-size:52px">🌈📖⭐</div><h1>মেহে জাবিনের প্রথম বই</h1><div class="sub">ক্লাস ওয়ানের জন্য • খেলতে খেলতে শেখা</div>
+<div class="credit">🎓 Student: <b>মেহে জাবিন (Mehe Jabin)</b><br>💻 Developed by <b>Nafiz Iqbal</b></div></header>
+<main id="app">লোড হচ্ছে…</main>
+<div class="share"><button onclick="shareBook()">🔗 বইটি শেয়ার করুন</button></div>
+<footer>Student: মেহে জাবিন • Developed by Nafiz Iqbal</footer>
+<script>
+let DATA=[],flat=[];
+const done=()=>JSON.parse(localStorage.getItem('meheDone')||'[]');
+const save=a=>localStorage.setItem('meheDone',JSON.stringify(a));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function shareBook(){const url=location.href.split('#')[0];const data={title:'মেহে জাবিনের প্রথম বই',text:'মেহে জাবিনের প্রথম বই — ক্লাস ওয়ানের জন্য। Student: মেহে জাবিন, Developed by Nafiz Iqbal',url};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}else{await navigator.clipboard.writeText(url);alert('লিংক কপি হয়েছে! এখন যাকে খুশি পাঠান।')}}
+function progressHTML(){const d=done().length;return `<div class="progress"><b>⭐ আমার অগ্রগতি: ${d}/${flat.length} অধ্যায় শেষ</b><div class="bar"><i style="width:${flat.length?d/flat.length*100:0}%"></i></div></div>`}
+function home(){const d=new Set(done());document.getElementById('app').innerHTML=progressHTML()+
+ `<p style="text-align:center;font-weight:600">যে অধ্যায় পড়তে চাও, তাতে ট্যাপ করো 👇</p>`+
+ DATA.map(g=>`<section class="group"><h2>${g.icon} ${esc(g.title)}</h2>`+
+  g.lessons.map(l=>`<a class="lesson ${d.has(l.page)?'done':''}" href="#/lesson/${l.page}"><span>${l.page}. ${esc(l.title)}</span><span class="star">${d.has(l.page)?'⭐':'☆'}</span></a>`).join('')+'</section>').join('');
+ window.scrollTo(0,0)}
+function lesson(page){const idx=flat.findIndex(l=>l.page==page);if(idx<0)return home();const l=flat[idx],isDone=done().includes(l.page);
+ const prev=flat[idx-1],next=flat[idx+1];
+ document.getElementById('app').innerHTML=`<div class="nav"><a class="btn secondary" href="#/">🏠 সব অধ্যায়</a><span>${idx+1}/${flat.length}</span></div>
+ <article class="card"><div class="kicker">${esc(l.kicker)}</div><h2>${esc(l.title)}</h2>
+ ${l.lines.map(x=>`<p class="line">${esc(x)}</p>`).join('')}
+ <button id="completeBtn" class="${isDone?'done':''}" onclick="toggleComplete(${l.page})">${isDone?'⭐ শেষ হয়েছে! আবার ট্যাপ করলে বাতিল হবে':'✅ Complete — এই অধ্যায় শেষ'}</button>
+ <div id="celebrate">🎉 বাহ মেহে জাবিন! তুমি এই অধ্যায় শেষ করেছ! ⭐<br>${next?`<a class="btn" style="margin-top:12px" href="#/lesson/${next.page}">পরের অধ্যায় ▶ ${esc(next.title)}</a>`:'🏆 পুরো বই শেষ! তুমি সেরা!'}</div>
+ </article>
+ <div class="nav">${prev?`<a class="btn secondary" href="#/lesson/${prev.page}">◀ আগের</a>`:'<span></span>'}${next?`<a class="btn" href="#/lesson/${next.page}">পরের অধ্যায় ▶</a>`:''}</div>`;
+ window.scrollTo(0,0)}
+function toggleComplete(page){let d=done();const i=d.indexOf(page);
+ if(i>=0){d.splice(i,1);save(d);lesson(page)}
+ else{d.push(page);save(d);lesson(page);const c=document.getElementById('celebrate');c.style.display='block';c.scrollIntoView({behavior:'smooth',block:'center'})}}
+function route(){const m=location.hash.match(/#\/lesson\/(\d+)/);m?lesson(+m[1]):home()}
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;flat=d.flatMap(g=>g.lessons);route()});
+addEventListener('hashchange',route);
+</script></body></html>
