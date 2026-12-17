@@ -2,11 +2,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>মেহে জাবিনের প্রথম বই — ক্লাস ওয়ানের জন্য</title>
 <meta name="description" content="Student: মেহে জাবিন • Developed by Nafiz Iqbal">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#fff7e8">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#fff7e8;color:#49271f;font-size:19px;line-height:1.65;padding-bottom:96px}
+html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff7e8;color:#49271f;font-size:19px;line-height:1.65;padding-bottom:96px}
 header{background:linear-gradient(135deg,#ffcf5c,#ff9d76);padding:26px 16px 22px;text-align:center;border-radius:0 0 28px 28px}
 .hero{font-size:50px;line-height:1.15}h1{margin:6px 0;font-size:clamp(28px,8vw,38px);line-height:1.25}
 .sub{font-weight:600}.credit{margin:12px auto 0;max-width:520px;background:rgba(255,255,255,.75);border-radius:16px;padding:10px 14px}
@@ -44,7 +43,7 @@ footer{text-align:center;padding:24px 16px;color:#7a5548}
 </style></head><body>
 <header><div class="hero">🌈📖⭐</div><h1>মেহে জাবিনের প্রথম বই</h1><div class="sub">ক্লাস ওয়ানের জন্য • খেলতে খেলতে শেখা</div>
 <div class="credit">🎓 Student: <b>মেহে জাবিন (Mehe Jabin)</b><br>💻 Developed by <b>Nafiz Iqbal</b></div></header>
-<main id="app"></main>
+<main id="app"><div class="empty" style="margin-top:20px">📖 বই লোড হচ্ছে… একটু অপেক্ষা করো, মেহে জাবিন! ⭐<br><small>Student: মেহে জাবিন • Developed by Nafiz Iqbal</small></div></main><noscript><div class="empty">এই বই পড়তে browser-এ JavaScript চালু করতে হবে।</div></noscript>
 <div class="share"><button onclick="shareBook()">🔗 বইটি শেয়ার করুন</button></div>
 <footer>Student: মেহে জাবিন • Developed by Nafiz Iqbal</footer>
 <script>
@@ -124,12 +123,12 @@ function initPad(l){padLesson=l;var c=document.getElementById('pad');if(!c)retur
  c.addEventListener('mousemove',move);c.addEventListener('mouseup',end);c.addEventListener('mouseleave',end)}
 function clearPad(){var c=document.getElementById('pad');if(c&&padCtx)padCtx.clearRect(0,0,c.width,c.height)}
 function guidePad(){var c=document.getElementById('pad');if(!c||!padCtx||!padLesson)return;clearPad();
- padCtx.save();padCtx.font='700 64px "Hind Siliguri",sans-serif';padCtx.fillStyle='rgba(201,162,39,.35)';
+ padCtx.save();padCtx.font='700 64px sans-serif';padCtx.fillStyle='rgba(201,162,39,.35)';
  padCtx.textAlign='center';padCtx.fillText(traceWords(padLesson),c.width/2,86);padCtx.restore()}
 function toggleComplete(page){var d=done(),i=d.indexOf(page);
  if(i>=0){d.splice(i,1);save(d);lesson(page)}
  else{d.push(page);save(d);lesson(page);var c=document.getElementById('celebrate');
   c.style.display='block';c.scrollIntoView({behavior:'smooth',block:'center'})}}
 function route(){var m=location.hash.match(/#\/lesson\/(\d+)/);if(m)lesson(+m[1]);else home()}
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',function(){try{route()}catch(e){showErr(e)}});function showErr(e){var a=document.getElementById('app');if(a)a.innerHTML='<div class="empty">😢 বই খুলতে সমস্যা হয়েছে। Page-টা refresh করো।<br><small>'+esc(e&&e.message?e.message:e)+'</small></div>'}try{route()}catch(e){showErr(e)}
 </script></body></html>
