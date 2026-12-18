@@ -40,6 +40,30 @@ canvas{display:block;width:100%;height:288px;touch-action:none;cursor:crosshair}
 .share button{box-shadow:0 8px 24px rgba(0,0,0,.2);width:min(100%,420px);min-height:56px;font-size:19px}
 footer{text-align:center;padding:24px 16px;color:#7a5548}
 @media(max-width:420px){body{font-size:18px}main{padding:12px 10px}.card{padding:18px 14px}.lesson{padding:13px 14px}.tabs button{font-size:16px;padding:10px 2px}}
+
+/* === Picture redesign for small child (18 Dec 2026) === */
+body{font-size:21px}
+.card h2{font-size:clamp(28px,8vw,36px)}
+.line{font-size:21px}
+.lesson{font-size:20px;padding:16px;min-height:68px}
+.lesson .thumb{font-size:34px;line-height:1;background:#fff3d6;border-radius:14px;padding:8px 10px;flex:none}
+.lesson .lt{flex:1}
+.picScene{background:linear-gradient(160deg,#bde8ff,#fff3d6 60%,#ffd6e8);border:3px solid #ffd28a;border-radius:24px;padding:18px 10px 12px;text-align:center;margin:14px 0}
+.picScene .big{font-size:clamp(64px,20vw,110px);line-height:1.15;letter-spacing:6px}
+.picScene .cap{font-size:22px;font-weight:800;color:#7a3b00;margin-top:6px}
+.picGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin:16px 0}
+.picCard{background:#fff;border:3px solid #ffe1ae;border-radius:22px;padding:14px 6px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.picCard:active{transform:scale(.96)}
+.picCard .em{font-size:clamp(56px,16vw,84px);line-height:1.2;display:block}
+.picCard .wd{font-size:26px;font-weight:800;color:#49271f;display:block;overflow-wrap:anywhere}
+.picCard .bn{font-size:18px;color:#9a4b00;font-weight:700;display:block}
+.picCard .ltr{font-size:44px;font-weight:900;color:#e8590c;display:block;line-height:1.1}
+.countRow{background:#fff8ea;border:3px dashed #ffb703;border-radius:22px;padding:16px 10px;text-align:center;margin:14px 0}
+.countRow .objs{font-size:clamp(40px,12vw,64px);line-height:1.35;letter-spacing:4px;overflow-wrap:anywhere}
+.countRow .eq{font-size:clamp(30px,9vw,44px);font-weight:900;color:#e8590c;margin-top:8px}
+.swatch{width:74px;height:74px;border-radius:50%;margin:4px auto;border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.shapeBig{font-size:clamp(70px,20vw,100px);line-height:1.2;display:block}
+.picHint{text-align:center;font-weight:700;color:#9a4b00;font-size:19px;margin:4px 0 0}
 </style></head><body>
 <header><div class="hero">🌈📖⭐</div><h1>মেহে জাবিনের প্রথম বই</h1><div class="sub">ক্লাস ওয়ানের জন্য • খেলতে খেলতে শেখা</div>
 <div class="credit">🎓 Student: <b>মেহে জাবিন (Mehe Jabin)</b><br>💻 Developed by <b>Nafiz Iqbal</b></div></header>
@@ -57,7 +81,105 @@ function shareBook(){var url=location.href.split('#')[0];var data={title:'মে
  if(navigator.share){navigator.share(data).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){alert('লিংক কপি হয়েছে! এখন যাকে খুশি পাঠান।')})}
  else{prompt('এই লিংকটি কপি করুন:',url)}}
-function lessonLink(l,d){return '<a class="lesson '+(d.has(l.page)?'done':'')+'" href="#/lesson/'+l.page+'"><span>'+l.page+'. '+esc(l.title)+'</span><span class="star">'+(d.has(l.page)?'⭐':'☆')+'</span></a>'}
+
+/* === Picture engine: big emoji picture cards, no external files === */
+var PICDICT={apple:['🍎','আপেল'],ant:['🐜','পিঁপড়া'],arm:['💪','বাহু'],axe:['🪓','কুড়াল'],ball:['⚽','বল'],book:['📖','বই'],bird:['🐦','পাখি'],banana:['🍌','কলা'],cat:['🐱','বিড়াল'],cow:['🐄','গরু'],cup:['☕','কাপ'],car:['🚗','গাড়ি'],elephant:['🐘','হাতি'],egg:['🥚','ডিম'],eye:['👁️','চোখ'],ear:['👂','কান'],goat:['🐐','ছাগল'],girl:['👧','মেয়ে'],grapes:['🍇','আঙুর'],gate:['🚪','দরজা'],ink:['🖋️','কালি'],ice:['🧊','বরফ'],iron:['🔥','ইস্ত্রি'],insect:['🐛','পোকা'],kite:['🪁','ঘুড়ি'],key:['🔑','চাবি'],king:['👑','রাজা'],knee:['🦵','হাঁটু'],mango:['🥭','আম'],moon:['🌙','চাঁদ'],milk:['🥛','দুধ'],mouse:['🐭','ইঁদুর'],orange:['🍊','কমলা'],ox:['🐂','ষাঁড়'],onion:['🧅','পেঁয়াজ'],owl:['🦉','পেঁচা'],queen:['👸','রানি'],quilt:['🛏️','লেপ'],quick:['🏃','তাড়াতাড়ি'],quiet:['🤫','চুপ'],sun:['☀️','সূর্য'],star:['⭐','তারা'],snake:['🐍','সাপ'],school:['🏫','স্কুল'],umbrella:['☂️','ছাতা'],up:['⬆️','উপরে'],uncle:['👨','চাচা'],uniform:['👕','ইউনিফর্ম'],water:['💧','পানি'],window:['🪟','জানালা'],watch:['⌚','ঘড়ি'],wolf:['🐺','নেকড়ে'],yak:['🐃','চমরি গাই'],yellow:['🟡','হলুদ'],yoyo:['🪀','ইয়োইয়ো'],year:['📅','বছর'],bag:['🎒','ব্যাগ'],map:['🗺️','মানচিত্র'],rat:['🐀','ইঁদুর'],hen:['🐔','মুরগি'],pen:['🖊️','কলম'],bed:['🛏️','বিছানা'],red:['🔴','লাল'],pig:['🐷','শূকর'],sit:['🪑','বসা'],fish:['🐟','মাছ'],big:['🐘','বড়'],dog:['🐶','কুকুর'],box:['📦','বাক্স'],top:['🔝','উপরে'],fox:['🦊','শিয়াল'],bus:['🚌','বাস'],run:['🏃','দৌড়'],tree:['🌳','গাছ'],duck:['🦆','হাঁস'],frog:['🐸','ব্যাঙ'],potato:['🥔','আলু'],tomato:['🍅','টমেটো'],carrot:['🥕','গাজর'],head:['🙂','মাথা'],hair:['💇','চুল'],nose:['👃','নাক'],mouth:['👄','মুখ'],hand:['✋','হাত'],leg:['🦵','পা'],father:['👨','বাবা'],mother:['👩','মা'],brother:['👦','ভাই'],sister:['👧','বোন'],baby:['👶','বাচ্চা'],pencil:['✏️','পেন্সিল'],ruler:['📏','স্কেল'],chair:['🪑','চেয়ার'],table:['🪑','টেবিল'],teacher:['👩‍🏫','শিক্ষক'],friend:['🧒','বন্ধু'],house:['🏠','বাড়ি'],home:['🏠','বাড়ি'],flower:['🌸','ফুল'],rose:['🌹','গোলাপ'],rice:['🍚','ভাত'],bread:['🍞','রুটি'],cake:['🍰','কেক'],tea:['🍵','চা'],happy:['😊','খুশি'],sad:['😢','দুঃখী'],good:['👍','ভালো'],boy:['👦','ছেলে'],man:['👨','মানুষ'],woman:['👩','মহিলা'],rain:['🌧️','বৃষ্টি'],cloud:['☁️','মেঘ'],sky:['🌤️','আকাশ'],river:['🏞️','নদী'],boat:['⛵','নৌকা'],train:['🚆','ট্রেন'],plane:['✈️','বিমান'],bicycle:['🚲','সাইকেল'],balloon:['🎈','বেলুন'],toy:['🧸','খেলনা'],doll:['🪆','পুতুল'],lion:['🦁','সিংহ'],tiger:['🐯','বাঘ'],horse:['🐴','ঘোড়া'],monkey:['🐵','বানর'],rabbit:['🐰','খরগোশ'],bear:['🐻','ভালুক'],deer:['🦌','হরিণ'],butterfly:['🦋','প্রজাপতি'],bee:['🐝','মৌমাছি'],flower2:['🌻','ফুল'],leaf:['🍃','পাতা'],grass:['🌿','ঘাস'],stone:['🪨','পাথর'],fire:['🔥','আগুন'],night:['🌙','রাত'],day:['☀️','দিন'],morning:['🌅','সকাল'],sleep:['😴','ঘুম'],eat:['🍽️','খাওয়া'],drink:['🥤','পান করা'],read:['📚','পড়া'],write:['✍️','লেখা'],sing:['🎵','গান'],dance:['💃','নাচ'],play:['⚽','খেলা'],jump:['🤸','লাফ'],swim:['🏊','সাঁতার'],fly:['🕊️','ওড়া'],computer:['💻','কম্পিউটার'],phone:['📱','ফোন'],laptop:['💻','ল্যাপটপ'],mouse2:['🖱️','মাউস'],keyboard:['⌨️','কীবোর্ড'],monitor:['🖥️','মনিটর'],printer:['🖨️','প্রিন্টার'],robot:['🤖','রোবট'],internet:['🌐','ইন্টারনেট'],camera:['📷','ক্যামেরা'],tv:['📺','টিভি'],light:['💡','আলো'],fan:['🌀','পাখা'],door:['🚪','দরজা'],clock:['🕐','ঘড়ি'],money:['💵','টাকা'],coin:['🪙','পয়সা'],circle:['⭕','বৃত্ত'],square:['🟧','বর্গ'],triangle:['🔺','ত্রিভুজ'],rectangle:['▬','আয়ত'],blue:['🔵','নীল'],green:['🟢','সবুজ'],black:['⚫','কালো'],white:['⚪','সাদা'],pink:['🩷','গোলাপি'],purple:['🟣','বেগুনি'],brown:['🟤','বাদামি'],gray:['⚪','ধূসর'],grey:['⚪','ধূসর'],saturday:['📅','শনিবার'],sunday:['📅','রবিবার'],monday:['📅','সোমবার'],tuesday:['📅','মঙ্গলবার'],wednesday:['📅','বুধবার'],thursday:['📅','বৃহস্পতিবার'],friday:['🕌','শুক্রবার'],january:['❄️','জানুয়ারি'],february:['🌸','ফেব্রুয়ারি'],march:['🌼','মার্চ'],april:['🌻','এপ্রিল'],may:['☀️','মে'],june:['🌧️','জুন'],july:['🌧️','জুলাই'],august:['🌧️','আগস্ট'],september:['🍃','সেপ্টেম্বর'],october:['🍂','অক্টোবর'],november:['🌾','নভেম্বর'],december:['❄️','ডিসেম্বর']};
+var BNPIC={'আম':'🥭','কলা':'🍌','গরু':'🐄','ঘোড়া':'🐴','খরগোশ':'🐰','অজগর':'🐍','ইঁদুর':'🐭','ঈগল':'🦅','ঢাক':'🥁','তারা':'⭐','থালা':'🍽️','রবি':'☀️','লাটিম':'🪀','শাপলা':'🪷','ষাঁড়':'🐂','চাঁদ':'🌙','সূর্য':'☀️','পাখি':'🐦','মাছ':'🐟','ফুল':'🌸','গাছ':'🌳','নদী':'🏞️','নৌকা':'⛵','বই':'📖','স্কুল':'🏫','বাড়ি':'🏠','মা':'👩','বাবা':'👨','হাতি':'🐘','বিড়াল':'🐱','কুকুর':'🐶','মুরগি':'🐔','হাঁস':'🦆','ছাগল':'🐐','আপেল':'🍎','কমলা':'🍊','আঙুর':'🍇','আলু':'🥔','টমেটো':'🍅','গাজর':'🥕','পেঁয়াজ':'🧅','দুধ':'🥛','পানি':'💧','ভাত':'🍚','বৃষ্টি':'🌧️','মেঘ':'☁️','আকাশ':'🌤️','রাত':'🌙','দিন':'☀️','ঘুম':'😴','খেলা':'⚽','গান':'🎵','ছবি':'🖼️','রং':'🎨','কম্পিউটার':'💻','ফোন':'📱','রোবট':'🤖','টাকা':'💵','ঘড়ি':'🕐','দাঁত':'🦷','হাত':'✋','চোখ':'👁️','কান':'👂','মাথা':'🙂','পা':'🦶','বাংলাদেশ':'🇧🇩','পতাকা':'🇧🇩','শীত':'❄️','গ্রীষ্ম':'☀️','বর্ষা':'🌧️','বসন্ত':'🌸','হেমন্ত':'🌾','শরৎ':'🍂','পদ্মা':'🏞️','মেঘনা':'🏞️','যমুনা':'🏞️','বাঘ':'🐯','সিংহ':'🦁','হরিণ':'🦌','প্রজাপতি':'🦋','মৌমাছি':'🐝','সাপ':'🐍','ব্যাঙ':'🐸','বানর':'🐵','ভালুক':'🐻','কুড়াল':'🪓','বাহু':'💪','পিঁপড়া':'🐜','বল':'⚽','ডিম':'🥚','মেয়ে':'👧','ছেলে':'👦','ঘুড়ি':'🪁','চাবি':'🔑','রাজা':'👑','রানি':'👸','ছাতা':'☂️','জানালা':'🪟','দরজা':'🚪','ব্যাগ':'🎒','কলম':'🖊️','পেন্সিল':'✏️','চেয়ার':'🪑','শিক্ষক':'👩‍🏫','বন্ধু':'🧒','গোলাপ':'🌹','কেক':'🍰','বেলুন':'🎈','খেলনা':'🧸','গাড়ি':'🚗','বাস':'🚌','ট্রেন':'🚆','বিমান':'✈️','সাইকেল':'🚲','আগুন':'🔥','বরফ':'🧊','কালি':'🖋️','পোকা':'🐛','হাঁটু':'🦵','লেপ':'🛏️','বিছানা':'🛏️','বাক্স':'📦','শিয়াল':'🦊','শূকর':'🐷','ইস্ত্রি':'🔥','নেকড়ে':'🐺','পেঁচা':'🦉','মানচিত্র':'🗺️'};
+var COLORHEX={red:'#e63946',blue:'#1d7fe0',yellow:'#ffd60a',green:'#2a9d3f',black:'#222',white:'#ffffff',pink:'#ff8fab',purple:'#7b2cbf',orange:'#fb8500',brown:'#8d5524',gray:'#adb5bd',grey:'#adb5bd'};
+function speakWord(w){try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang=/[\u0980-\u09FF]/.test(w)?'bn-BD':'en-US';u.rate=.75;speechSynthesis.speak(u)}}catch(e){}}
+function picCard(em,word,bn,letter){
+ var speak=word.replace(/'/g,'');
+ return '<div class="picCard" onclick="speakWord(\''+esc(speak)+'\')" role="button" aria-label="'+esc(word)+'">'
+  +(letter?'<span class="ltr">'+esc(letter)+'</span>':'')
+  +'<span class="em">'+em+'</span><span class="wd">'+esc(word)+'</span>'
+  +(bn?'<span class="bn">'+esc(bn)+'</span>':'')+'</div>'}
+function sceneHTML(emojis,cap){return '<div class="picScene"><div class="big">'+emojis+'</div>'+(cap?'<div class="cap">'+esc(cap)+'</div>':'')+'</div>'}
+function countHTML(objs,eq){return '<div class="countRow"><div class="objs">'+objs+'</div><div class="eq">'+esc(eq)+'</div></div>'}
+function repeatEm(em,n){var o='';for(var i=0;i<n;i++)o+=em;return o}
+function mathPictures(page){
+ if(page===55)return sceneHTML('🔤 5️⃣ 🍎🍎🍎','অক্ষর, অঙ্ক আর সংখ্যা')+countHTML('🍎🍎🍎🍎🍎','গুনো: ১ ২ ৩ ৪ ৫');
+ if(page===56||page===57||page===49||page===50)return sceneHTML('1️⃣2️⃣3️⃣4️⃣5️⃣','সংখ্যা গুনি')+countHTML('⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐','১০টা তারা গুনো!');
+ if(page===58)return sceneHTML('🐘 🐜','হাতি বড়, পিঁপড়া ছোট')+countHTML('🍎🍎🍎🍎🍎   🍎🍎','কোনটা বেশি? ৫ > ২');
+ if(page===59)return countHTML('🥭🥭🥭 + 🥭🥭','৩ + ২ = ৫')+countHTML('🍎🍎 + 🍎🍎🍎','২ + ৩ = ৫')+countHTML('⭐⭐⭐⭐ + ⭐','৪ + ১ = ৫');
+ if(page===60)return countHTML('🥭🥭🥭🥭🥭 − 🥭🥭','৫ − ২ = ৩')+countHTML('🍌🍌🍌🍌 − 🍌','৪ − ১ = ৩')+countHTML('⭐⭐⭐⭐⭐⭐ − ⭐⭐⭐','৬ − ৩ = ৩');
+ if(page===61)return countHTML(repeatEm('🟦',10),'১০টি একক = ১ দশক')+countHTML(repeatEm('🟦',10)+' '+repeatEm('🟦',10)+' 🟨🟨🟨🟨🟨','২৫ = ২০ + ৫');
+ if(page===62)return countHTML('🍎🍎🍎 + 🍎🍎🍎🍎🍎','৩ + ৫ = ৮')+sceneHTML('🔢 ➕ 🔢','ধাপে ধাপে যোগ করি');
+ if(page===63)return countHTML('⭐⭐⭐ + ⭐⭐ + ⭐⭐⭐⭐','৩ + ২ + ৪ = ৯');
+ if(page===64)return sceneHTML('🐦🐦🐦 + 🐦🐦','গল্প শুনে হিসাব করি')+countHTML('🍬🍬🍬🍬 − 🍬🍬','৪ − ২ = ২');
+ if(page===65)return countHTML('🔴🔵🔴🔵🔴 ❓','পরেরটা কী? 🔵')+countHTML('⭐🌙⭐🌙⭐ ❓','পরেরটা কী? 🌙')+countHTML('🍎🍌🍎🍌 ❓','পরেরটা কী? 🍎');
+ if(page===66)return '<div class="picGrid">'
+   +'<div class="picCard" onclick="speakWord(\'Circle\')"><span class="shapeBig" style="color:#e63946">●</span><span class="wd">Circle</span><span class="bn">বৃত্ত</span></div>'
+   +'<div class="picCard" onclick="speakWord(\'Square\')"><span class="shapeBig" style="color:#1d7fe0">■</span><span class="wd">Square</span><span class="bn">বর্গ</span></div>'
+   +'<div class="picCard" onclick="speakWord(\'Triangle\')"><span class="shapeBig" style="color:#2a9d3f">▲</span><span class="wd">Triangle</span><span class="bn">ত্রিভুজ</span></div>'
+   +'<div class="picCard" onclick="speakWord(\'Rectangle\')"><span class="shapeBig" style="color:#fb8500">▬</span><span class="wd">Rectangle</span><span class="bn">আয়ত</span></div></div>';
+ if(page===67)return sceneHTML('📏 💵 🕐','মাপ, টাকা আর সময়')+countHTML('🪙🪙🪙🪙🪙','৫টা পয়সা গুনো');
+ return ''}
+function groupScene(l){
+ var t=l.title+' '+l.kicker;
+ if(/প্রযুক্তি|কম্পিউটার|ফোন|কীবোর্ড|নিরাপদে প্রযুক্তি/.test(t))return sceneHTML('💻 📱 🤖','প্রযুক্তি আমার বন্ধু');
+ if(/বাংলাদেশ|দেশ/.test(t))return sceneHTML('🇧🇩 🌳 🏞️','আমার দেশ বাংলাদেশ');
+ if(/নদী|পশুপাখি|গাছপালা/.test(t))return sceneHTML('🏞️ ⛵ 🐟 🌳','নদী, পশুপাখি আর গাছ');
+ if(/ঋতু/.test(t))return sceneHTML('☀️ 🌧️ 🍂 ❄️ 🌸','ছয় ঋতু');
+ if(/অভ্যাস|পরিবেশ|নিরাপত্তা/.test(t))return sceneHTML('🦷 🧼 🌳 😊','ভালো অভ্যাস');
+ if(/প্রশ্নোত্তর/.test(t))return sceneHTML('🙋 💬 😊','মুখে বলি');
+ if(/গল্প/.test(t))return sceneHTML('📖 🐱 🌳','ছোট গল্প পড়ি');
+ if(/ছড়া|গান/.test(t))return sceneHTML('🌙 ⭐ 🎵','ছড়া বলি, গান গাই');
+ if(/বাক্য|I am|This is|I like|I can|I see|He|We are|I have/.test(t))return sceneHTML('💬 🗣️ 😊','বাক্য বলি');
+ if(/অভিভাবক|পড়াবেন|ভুল হলে|পর্দা|ঘুম/.test(t))return sceneHTML('👨‍👩‍👧 ❤️ 📖','ভালোবাসা দিয়ে পড়াই');
+ if(/প্ল্যান|স্টার|সনদ|পারবে/.test(t))return sceneHTML('⭐⭐⭐ 🏆 🎉','আমার তারা, আমার জয়');
+ if(/সূচিপত্র|প্রচ্ছদ|বইটি/.test(t))return sceneHTML('📚 🌈 ⭐','মেহে জাবিনের প্রথম বই');
+ if(/বাংলা|স্বরবর্ণ|ব্যঞ্জনবর্ণ|কার-চিহ্ন/.test(t))return sceneHTML('অ আ ক খ','বাংলা অক্ষর');
+ if(/গণিত|সংখ্যা|যোগ|বিয়োগ|হিসাব|আকার|মাপ/.test(t))return sceneHTML('🔢 🍎 ⭐','গণিত খেলা');
+ return sceneHTML('🌈 📖 ⭐','খেলতে খেলতে শিখি')}
+function pictureHTML(l){
+ var text=l.title+'\n'+l.lines.join('\n');
+ var html=groupScene(l);
+ var math=mathPictures(l.page); if(math)html+=math;
+ /* Bangla letter pattern: অ-তে অজগর */
+ var bnCards=[],seenBn={};
+ var re=/([\u0980-\u09FF])\-তে\s*([\u0980-\u09FF]+)/g,m;
+ while((m=re.exec(text))!==null && bnCards.length<12){
+   var w=m[2]; if(seenBn[w])continue; seenBn[w]=1;
+   bnCards.push(picCard(BNPIC[w]||'🌸',w,'',m[1]));
+ }
+ if(bnCards.length)html+='<p class="picHint">👆 ছবিতে ট্যাপ করো, শব্দটা শোনো!</p><div class="picGrid">'+bnCards.join('')+'</div>';
+ /* English word cards */
+ var words=[],seen={};
+ var toks=text.match(/[A-Za-z]{2,12}/g)||[];
+ toks.forEach(function(tok){
+   var k=tok.toLowerCase();
+   if(PICDICT[k]&&!seen[k]&&words.length<12){seen[k]=1;words.push([k,tok])}
+ });
+ if(words.length){
+   html+='<p class="picHint">👆 ছবিতে ট্যাপ করো, শব্দটা শোনো!</p><div class="picGrid">';
+   words.forEach(function(pair){
+     var k=pair[0],disp=pair[1].charAt(0).toUpperCase()+pair[1].slice(1).toLowerCase();
+     if(COLORHEX[k]&&(l.page===40||/রঙ/.test(l.title))){
+       html+='<div class="picCard" onclick="speakWord(\''+disp+'\')"><div class="swatch" style="background:'+COLORHEX[k]+'"></div><span class="wd">'+disp+'</span><span class="bn">'+PICDICT[k][1]+'</span></div>';
+     }else{
+       html+=picCard(PICDICT[k][0],disp,PICDICT[k][1],'');
+     }
+   });
+   html+='</div>';
+ }
+ /* Bangla keyword cards if still no cards */
+ if(!bnCards.length&&!words.length){
+   var bk=[],seen2={};
+   Object.keys(BNPIC).forEach(function(w){
+     if(text.indexOf(w)>=0&&!seen2[w]&&bk.length<8){seen2[w]=1;bk.push(picCard(BNPIC[w],w,'',''))}
+   });
+   if(bk.length)html+='<div class="picGrid">'+bk.join('')+'</div>';
+ }
+ return html}
+function lessonThumb(l){
+ var text=l.title+' '+l.lines.join(' ');
+ var toks=text.match(/[A-Za-z]{2,12}/g)||[];
+ for(var i=0;i<toks.length;i++){var k=toks[i].toLowerCase();if(PICDICT[k])return PICDICT[k][0]}
+ var keys=Object.keys(BNPIC);
+ for(var j=0;j<keys.length;j++){if(text.indexOf(keys[j])>=0)return BNPIC[keys[j]]}
+ return '📖'}
+
+function lessonLink(l,d){return '<a class="lesson '+(d.has(l.page)?'done':'')+'" href="#/lesson/'+l.page+'"><span class="thumb">'+lessonThumb(l)+'</span><span class="lt">'+l.page+'. '+esc(l.title)+'</span><span class="star">'+(d.has(l.page)?'⭐':'☆')+'</span></a>'}
 function home(){var d=new Set(done());
  var html='<div class="progress"><b>⭐ আমার অগ্রগতি: '+d.size+'/'+flat.length+' অধ্যায় শেষ</b><div class="bar"><i style="width:'+(flat.length?d.size/flat.length*100:0)+'%"></i></div></div>';
  html+='<div class="tabs" role="tablist">'
@@ -100,6 +222,7 @@ function lesson(page){var idx=-1;flat.forEach(function(l,i){if(l.page==page)idx=
  var prev=flat[idx-1],next=flat[idx+1];
  var html='<div class="nav"><a class="btn secondary" href="#/">🏠 সব অধ্যায়</a><span><b>'+(idx+1)+'/'+flat.length+'</b></span></div>'
  +'<article class="card"><div class="kicker">'+esc(l.kicker)+'</div><h2>'+esc(l.title)+'</h2>'
+ +pictureHTML(l)
  +l.lines.map(function(x){return '<p class="line">'+esc(x)+'</p>'}).join('')
  +pencilHTML(l)
  +'<button id="completeBtn" class="'+(isDone?'done':'')+'" onclick="toggleComplete('+l.page+')">'+(isDone?'⭐ শেষ হয়েছে! আবার ট্যাপ করলে বাতিল হবে':'✅ Complete — এই অধ্যায় শেষ')+'</button>'
